@@ -33,7 +33,7 @@ func open(t *testing.T) sqlquery.DB {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = db.Close() })
-	d := sqlquery.New(db)
+	d := sqlquery.NewDB(db)
 	for _, stmt := range []string{
 		"DROP TABLE IF EXISTS sqlquery_test",
 		"CREATE TABLE sqlquery_test (id bigint PRIMARY KEY, name text, score double precision, data bytea, ok boolean, at timestamptz, amount numeric)",

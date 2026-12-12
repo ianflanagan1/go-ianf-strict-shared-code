@@ -35,8 +35,8 @@ type DB struct {
 	db *sql.DB
 }
 
-// New returns a DB that runs queries on db.
-func New(db *sql.DB) DB {
+// NewDB returns a DB that runs queries on db.
+func NewDB(db *sql.DB) DB {
 	return DB{db: db}
 }
 

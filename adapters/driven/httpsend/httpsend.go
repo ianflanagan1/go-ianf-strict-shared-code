@@ -25,12 +25,12 @@ type Client struct {
 	maxBody int64
 }
 
-// New returns a Client that sends requests with client and reads at most
+// NewClient returns a Client that sends requests with client and reads at most
 // maxBody bytes of each response body. It panics if maxBody is below 1,
 // which would reject every response with a body.
-func New(client *http.Client, maxBody int64) Client {
+func NewClient(client *http.Client, maxBody int64) Client {
 	if maxBody < 1 {
-		panic(fmt.Sprintf("httpsend.New: maxBody is %d; it must be at least 1", maxBody))
+		panic(fmt.Sprintf("httpsend.NewClient: maxBody is %d; it must be at least 1", maxBody))
 	}
 	return Client{http: client, maxBody: maxBody}
 }
